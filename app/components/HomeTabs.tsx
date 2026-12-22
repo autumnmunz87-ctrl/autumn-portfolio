@@ -9,7 +9,7 @@ import { caseStudies } from "@/lib/case-studies";
 
 const tabs = [
   { key: "work", href: "/?tab=work", label: "Work" },
-  { key: "apps", href: "/?tab=apps", label: "Apps" },
+  { key: "apps", href: "/?tab=apps", label: "Play" },
   { key: "about", href: "/?tab=about", label: "About" },
   { key: "resume", href: "/autumn-munz-resume.pdf", label: "Resume" },
 ] as const;
