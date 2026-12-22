@@ -4,17 +4,20 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import AboutTabContent from "./AboutTabContent";
 import CaseStudyGrid from "./CaseStudyGrid";
+import DigiTimerCard from "./DigiTimerCard";
 import { caseStudies } from "@/lib/case-studies";
 
 const tabs = [
   { key: "work", href: "/?tab=work", label: "Work" },
+  { key: "apps", href: "/?tab=apps", label: "Apps" },
   { key: "about", href: "/?tab=about", label: "About" },
   { key: "resume", href: "/autumn-munz-resume.pdf", label: "Resume" },
 ] as const;
 
 export default function HomeTabs() {
   const searchParams = useSearchParams();
-  const activeTab = searchParams.get("tab") === "about" ? "about" : "work";
+  const tab = searchParams.get("tab");
+  const activeTab = tab === "about" || tab === "apps" ? tab : "work";
 
   return (
     <>
@@ -55,7 +58,9 @@ export default function HomeTabs() {
       </div>
 
       <div className="home-tabs-content mt-8 w-full pb-24">
-        {activeTab === "about" ? (
+        {activeTab === "apps" ? (
+          <DigiTimerCard />
+        ) : activeTab === "about" ? (
           <AboutTabContent />
         ) : (
           <section id="work" className="selected-work w-full">

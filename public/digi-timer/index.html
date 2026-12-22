@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <title>DIGI-TIMER</title>
+</head>
+<body data-screen="welcome">
+
+  <div id="binary-bg" aria-hidden="true"></div>
+
+  <header class="titlebar">
+    <span>digi-timer</span>
+    <div class="window-controls">
+      <button id="min-btn" aria-label="Minimize"></button>
+      <span aria-hidden="true"></span>
+      <button id="close-btn" aria-label="Close"></button>
+    </div>
+  </header>
+
+  <main>
+    <div id="device-wrap">
+      <img id="device" src="assets/redesign/device-empty.png" alt="Digivice">
+      <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <!-- 1: Welcome -->
+    <section data-for="welcome">
+      <div class="panel hero">
+        <h1>Digi-Timer!</h1>
+        <p>focus long enough to hatch a digimon</p>
+      </div>
+      <button class="btn start-big" data-go="intro">start <span class="blink">▸</span></button>
+    </section>
+
+    <!-- 2: Intro -->
+    <section data-for="intro">
+      <button class="panel dialog" data-go="set">Welcome to Digi-timer!<span class="arrow">▼</span></button>
+    </section>
+
+    <!-- 3: Set time -->
+    <section data-for="set">
+      <div class="panel">
+        <span class="label">focus time (minutes)</span>
+        <div class="choices" role="group" aria-label="Focus minutes">
+          <button data-min="15" aria-pressed="false">15</button>
+          <button data-min="25" aria-pressed="true">25</button>
+          <button data-min="45" aria-pressed="false">45</button>
+          <button data-min="60" aria-pressed="false">60</button>
+        </div>
+        <button id="start-btn" class="btn primary">start ▸</button>
+      </div>
+    </section>
+
+    <!-- 4-7: Incubating -->
+    <section data-for="running">
+      <div class="panel">
+        <div id="time">25:00</div>
+        <div id="blocks" role="progressbar" aria-label="Time elapsed" aria-valuemin="0" aria-valuemax="100"></div>
+        <div class="row">
+          <button id="pause-btn" class="btn">pause</button>
+          <button id="stop-btn" class="btn primary">stop</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8: Paused -->
+    <section data-for="paused">
+      <div class="panel">
+        <div class="paused-title"><span class="pause-icon"><i></i><i></i></span>Paused</div>
+        <div id="paused-note" class="label"></div>
+        <div class="row">
+          <button id="reset-btn" class="btn">reset</button>
+          <button id="resume-btn" class="btn primary">resume</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9: Hatched -->
+    <section data-for="hatched">
+      <div class="panel">
+        <h2>Your digimon hatched!</h2>
+        <button id="again-btn" class="btn primary">reset</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="web-shim.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

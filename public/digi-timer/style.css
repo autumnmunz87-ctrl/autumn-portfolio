@@ -1,0 +1,172 @@
+/* Pixelify Sans, SIL Open Font License 1.1. Bundled so the app works offline. */
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('assets/redesign/pixelify-sans.woff2') format('woff2');
+  font-weight: 400 700;
+}
+
+:root {
+  --ink: #2b0f14;
+  --text: #4a1620;
+  --red: #a8353f;
+  --pink: #e9a9a9;
+  --cream: #fff8f6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 340px;
+  height: 520px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--pink);
+  color: var(--text);
+  font-family: 'Pixelify Sans', monospace;
+  user-select: none;
+}
+
+button { font-family: inherit; color: inherit; cursor: pointer; border: 0; }
+button:hover { filter: brightness(1.06); }
+
+#binary-bg {
+  position: absolute;
+  inset: 36px 0 0;
+  overflow: hidden;
+  white-space: pre;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: 2px;
+  color: #db9393;
+  padding: 6px 0 0 6px;
+  -webkit-mask-image: radial-gradient(at 50% 38%, transparent 25%, #000 90%);
+}
+
+/* Title bar */
+.titlebar {
+  position: relative;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: var(--red);
+  color: #ffefea;
+  font-size: 16px;
+  letter-spacing: 1px;
+  -webkit-app-region: drag;
+}
+.window-controls { display: flex; gap: 5px; -webkit-app-region: no-drag; }
+.window-controls > * { width: 10px; height: 10px; background: var(--pink); }
+
+/* Layout: one screen is shown at a time, picked by body[data-screen] */
+main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 16px 16px;
+}
+section { display: none; flex-direction: column; align-items: center; gap: 28px; }
+body[data-screen="welcome"] [data-for="welcome"],
+body[data-screen="intro"]   [data-for="intro"],
+body[data-screen="set"]     [data-for="set"],
+body[data-screen="running"] [data-for="running"],
+body[data-screen="paused"]  [data-for="paused"],
+body[data-screen="hatched"] [data-for="hatched"] { display: flex; }
+
+/* Digivice */
+#device-wrap { position: relative; width: 246px; height: 251px; }
+#device { display: block; width: 246px; height: 251px; image-rendering: pixelated; }
+body[data-screen="welcome"] #device-wrap { display: none; }
+
+body[data-screen="running"] #device { animation: bob 1.6s steps(2) infinite; }
+body[data-screen="running"] #device[data-stage="3"] { animation: shake .5s steps(2) infinite; }
+body[data-screen="running"] #device[data-stage="4"] { animation: shake .35s steps(2) infinite; }
+body[data-screen="hatched"] #device { animation: hop 1s steps(2) infinite; }
+
+.sparkles { display: none; }
+body[data-screen="hatched"] .sparkles { display: block; }
+.sparkles i {
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  background: #fff3ef;
+  clip-path: polygon(33% 0, 66% 0, 66% 33%, 100% 33%, 100% 66%, 66% 66%, 66% 100%, 33% 100%, 33% 66%, 0 66%, 0 33%, 33% 33%);
+  animation: twinkle 1.2s steps(2) infinite;
+}
+.sparkles i:nth-child(1) { left: -26px; top: 30px; }
+.sparkles i:nth-child(2) { right: -28px; top: 60px; background: #ffe9a8; animation-delay: .6s; }
+.sparkles i:nth-child(3) { left: -14px; top: 150px; background: #ffe9a8; animation-delay: .3s; }
+.sparkles i:nth-child(4) { right: -16px; top: 170px; animation-delay: .9s; }
+
+/* Panels and buttons */
+.panel, .btn {
+  margin: 3px;
+  box-shadow: -3px 0 0 var(--ink), 3px 0 0 var(--ink), 0 -3px 0 var(--ink), 0 3px 0 var(--ink),
+              inset 0 -4px 0 rgba(74, 22, 32, .14);
+}
+.panel {
+  width: 290px;
+  padding: 14px 14px 16px;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+}
+.btn {
+  min-height: 44px;
+  width: 112px;
+  background: var(--cream);
+  font-size: 20px;
+  font-weight: 600;
+}
+.btn.primary { background: var(--red); color: var(--cream); }
+.row { display: flex; gap: 16px; }
+.label { font-size: 18px; }
+
+.hero { width: 280px; padding: 44px 20px; background: #b8434c; color: #ffefea; text-align: center; }
+.hero h1 { font-size: 44px; font-weight: 600; line-height: 1; letter-spacing: 1px; }
+.hero p { font-size: 18px; letter-spacing: .5px; }
+.start-big { width: auto; padding: 8px 36px; font-size: 22px; }
+
+.dialog { position: relative; min-height: 76px; justify-content: center; font-size: 20px; }
+.arrow { position: absolute; right: 14px; bottom: 6px; font-size: 12px; color: var(--red); animation: nudge 1s steps(2) infinite; }
+
+.choices { display: flex; gap: 8px; }
+.choices button {
+  width: 56px;
+  height: 44px;
+  border: 3px solid var(--ink);
+  background: var(--cream);
+  font-size: 22px;
+  font-weight: 600;
+}
+.choices button[aria-pressed="true"] { background: var(--red); color: var(--cream); }
+#start-btn { width: 160px; }
+
+#time { font-size: 44px; font-weight: 600; line-height: 1; letter-spacing: 2px; }
+#blocks { display: flex; gap: 4px; width: 100%; }
+#blocks i { flex: 1; height: 16px; border: 2px solid var(--ink); background: #f3d6d2; }
+#blocks i.on { background: var(--red); }
+
+.paused-title { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; }
+.pause-icon { display: flex; gap: 4px; animation: blink 1.2s steps(1) infinite; }
+.pause-icon i { width: 6px; height: 18px; background: var(--red); }
+h2 { font-size: 26px; font-weight: 600; line-height: 1.1; text-align: center; }
+#again-btn { width: 132px; }
+.blink { animation: blink 1s steps(1) infinite; }
+
+@keyframes bob     { 50% { transform: translateY(-3px); } }
+@keyframes hop     { 50% { transform: translateY(-5px); } }
+@keyframes nudge   { 50% { transform: translateY(3px); } }
+@keyframes shake   { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes blink   { 50% { opacity: .25; } }
+@keyframes twinkle { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
