@@ -32,12 +32,10 @@ export default function DigiTimerCard() {
         <button type="button" onClick={() => setOpen(true)} className="group block w-full cursor-pointer text-left">
           <div className="relative flex aspect-[1056/560] items-center justify-center overflow-hidden rounded-[24px] bg-[#e9a9a9]">
             <Image
-              src="/digi-timer/assets/redesign/device-egg-3.png"
+              src="/digi-timer-cover.png"
               alt="Digi-Timer"
-              width={246}
-              height={251}
-              className="h-[82%] w-auto transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-              style={{ imageRendering: "pixelated" }}
+              fill
+              className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.02]"
             />
             <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-primary-white/95 px-3 py-1.5 text-[11px] font-medium tracking-[0.02em] text-primary-black shadow-sm">
               <span>Digi-Timer</span>
